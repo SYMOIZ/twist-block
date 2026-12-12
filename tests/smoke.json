@@ -1,0 +1,6 @@
+{
+  "pilot": "['KeyR','KeyU','KeyF'].forEach((code,i)=>setTimeout(()=>window.dispatchEvent(new KeyboardEvent('keydown',{code})),300*i))",
+  "wait": 2000,
+  "check": "window.__game.info.moves === 3",
+  "finish": "window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyS'}))"
+}

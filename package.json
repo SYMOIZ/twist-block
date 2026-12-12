@@ -1,0 +1,26 @@
+{
+  "name": "twist-block",
+  "version": "1.0.0",
+  "description": "A 3D twisty cube puzzle in 2x2, 3x3 and 4x4 sizes",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20.19"
+  }
+}

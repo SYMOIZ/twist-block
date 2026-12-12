@@ -1,0 +1,27 @@
+:root {
+  --sky: #14161c;
+  --ink: #f2f2f4;
+  --card: #20232d;
+  --accent: #c9f25b;
+  --on-accent: #14161c;
+  --radius: .35rem;
+  --edge: 1px solid #3a3f4f;
+  --font: ui-monospace, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { overflow: hidden; color: var(--ink); background: var(--sky); font: 16px/1.45 var(--font); user-select: none; -webkit-user-select: none; }
+#game { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+button { font: 700 1rem var(--font); border: 0; border-radius: var(--radius); padding: .7rem 1.3rem; background: var(--accent); color: var(--on-accent); cursor: pointer; touch-action: none; }
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+#hud { position: fixed; top: max(.5rem, env(safe-area-inset-top)); left: .5rem; right: .5rem; display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; pointer-events: none; }
+#hud span { background: var(--card); border-radius: var(--radius); padding: .3rem .7rem; font-size: .85rem; font-variant-numeric: tabular-nums; }
+#hud button { pointer-events: auto; font-size: .75rem; padding: .35rem .6rem; }
+#status:empty { display: none; }
+.panel { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(92vw, 24rem); max-height: 94vh; overflow: auto; background: var(--card); border: var(--edge); border-radius: calc(var(--radius) * 1.5); padding: 1.5rem; text-align: center; display: grid; gap: .8rem; justify-items: center; }
+h1 { font-size: clamp(2.1rem, 9vw, 3rem); line-height: 1; }
+h1 em { display: block; color: var(--accent); font-style: normal; }
+.final { font-size: 3.6rem; font-weight: 900; color: var(--accent); line-height: 1; }
+.small { font-size: .8rem; opacity: .75; }
+#pad { position: fixed; bottom: max(.6rem, env(safe-area-inset-bottom)); left: 0; right: 0; display: flex; justify-content: center; gap: .4rem; flex-wrap: wrap; padding: 0 .5rem; pointer-events: none; }
+#pad button { pointer-events: auto; min-width: 3rem; min-height: 3rem; opacity: .85; padding: .4rem .6rem; }
