@@ -1,6 +1,13 @@
 // An n×n×n cube as a list of stickers. Coordinates are doubled so they stay integers.
 export const FACES = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
 
+// Early levels need one or two turns; later ones are deeper with less time per turn.
+export const LEVELS = Array.from({ length: 20 }, (_, i) => {
+  const size = i < 4 ? 2 : i < 16 ? 3 : 4;
+  const depth = i < 4 ? i + 1 : i < 16 ? 2 + Math.floor((i - 4) / 2) : i - 13;
+  return { number: i + 1, size, depth, seconds: Math.round(20 + depth * (14 - i * 0.4)) };
+});
+
 export function createCube(n) {
   const stickers = [];
   const range = Array.from({ length: n }, (_, i) => 2 * i - (n - 1));
@@ -15,7 +22,6 @@ export function createCube(n) {
   return { n, stickers };
 }
 
-/** Quarter turn of a vector around an axis; dir is +1 or -1. */
 export function rotate(v, axis, dir) {
   const a = (axis + 1) % 3;
   const b = (axis + 2) % 3;
@@ -42,18 +48,19 @@ export function isSolved(cube) {
   });
 }
 
-export function scramble(n, count = n * 8, random = Math.random) {
+/** Outer-face turns, never the same face twice running. */
+export function scramble(n, count, random = Math.random) {
   const moves = [];
   while (moves.length < count) {
     const axis = Math.floor(random() * 3);
-    const layer = 2 * Math.floor(random() * n) - (n - 1);
-    const dir = random() < 0.5 ? 1 : -1;
+    const layer = (random() < 0.5 ? 1 : -1) * (n - 1);
     const last = moves.at(-1);
     if (last && last.axis === axis && last.layer === layer) continue;
-    moves.push({ axis, layer, dir });
+    moves.push({ axis, layer, dir: random() < 0.5 ? 1 : -1 });
   }
   return moves;
 }
 
 export const inverse = (m) => ({ ...m, dir: -m.dir });
-export const scoreFor = (n, moves, seconds) => Math.max(100, Math.round(n * n * 500 - moves * 5 - seconds * 2));
+
+export const starsFor = (level, turns) => (turns <= level.depth ? 3 : turns <= level.depth * 2 ? 2 : 1);

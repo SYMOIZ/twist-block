@@ -1,43 +1,32 @@
 # Twist Block
 
-A 3D twisty cube puzzle in 2x2, 3x3 and 4x4 sizes. It runs in the browser on desktop and phone.
+Solve the twisted block against the clock, from 2x2 up to 4x4. It runs in the browser on desktop and phone.
 
 **Play it: https://twist-block.vercel.app**
 
-![Gameplay](screenshots/desktop-gameplay.png)
+![Twist Block gameplay](screenshots/desktop-play.png)
 
 ## Features
 
-- Three sizes: 2x2, 3x3 and 4x4
-- Swipe stickers to turn layers, or use face letters
-- Undo, and a rewind button that solves the cube for you (scores nothing)
-- Pause, mute and a best score saved in your browser
+- 20 levels, each faster or harder, with 1 to 3 stars
+- Clearing a level moves you straight to the next one, announced by a banner at the top
+- Three colour themes: one free, two unlocked with stars
+- Level map, pause, sound setting; progress saved in your browser
 - Art and sound generated in code, with no asset downloads
 
-## How to play
+## Controls
 
-Turn the layers until every face is one colour. Fewer turns and less time score higher.
-
-| Action | Control |
-| --- | --- |
-| Turn a layer | Swipe across a sticker |
-| Turn an outer face | U D L R F B (Shift reverses), or the letter buttons |
-| Look around | Drag the background |
-| Undo / rewind | Z / Rewind button |
-| Change size | 2, 3, 4 |
-| Pause / mute | P or Esc / M, or the buttons |
+| Touch / mouse | Keyboard | Pause |
+| --- | --- | --- |
+| Swipe a sticker to turn; drag outside to look around | R L U D F B (Shift reverses), Z undoes | P or Esc |
 
 ## Screenshots
 
-| Menu | End of game |
-| --- | --- |
-| ![Menu](screenshots/desktop-menu.png) | ![End of game](screenshots/desktop-game-over.png) |
+| Home | Level map | Playing | Level up |
+| --- | --- | --- | --- |
+| <img src="screenshots/phone-home.png" width="200" alt="Home"> | <img src="screenshots/phone-levels.png" width="200" alt="Level map"> | <img src="screenshots/phone-play.png" width="200" alt="Playing"> | <img src="screenshots/phone-levelup.png" width="200" alt="Level up banner"> |
 
-| Phone menu | Phone gameplay | Phone end of game |
-| --- | --- | --- |
-| <img src="screenshots/mobile-menu.png" width="240" alt="Menu on a phone-sized screen"> | <img src="screenshots/mobile-gameplay.png" width="240" alt="Gameplay on a phone-sized screen"> | <img src="screenshots/mobile-game-over.png" width="240" alt="End of game on a phone-sized screen"> |
-
-Images were captured from the production build running in Google Chrome; phone images use mobile emulation.
+Captured from the production build in Google Chrome.
 
 ## Technology
 
@@ -57,17 +46,18 @@ npm run dev
 ## Test, build and deploy
 
 ```bash
-npm test          # game rule tests
+npm test          # rules, and that all 20 levels can be won
 npm run build     # output in dist/
 npm run preview   # serve the build locally
 ```
 
-Optional browser test (Python, Playwright, Google Chrome): `python3 tests/smoke.py http://localhost:4173`
+The optional browser test needs Python, Playwright and Google Chrome:
+`python3 tests/smoke.py http://localhost:4173`
 
-Deployment: connected to Vercel with the Vite preset; every push to `main` publishes. No environment variables.
+Deployment: the repository is connected to Vercel with the Vite preset, so every push to `main` publishes. No environment variables are needed.
 
 ## Credits and license
 
 Developed by Syed Moiz Musharraf with AI assistance (Claude).
 
-Copyright (c) 2026 Syed Moiz Musharraf. All rights reserved. See [LICENSE](LICENSE) and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+Copyright (c) 2026 Syed Moiz Musharraf. All rights reserved. See [LICENSE](LICENSE). Third-party software is listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

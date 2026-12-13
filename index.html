@@ -2,28 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="description" content="Twist Block: A 3D twisty cube puzzle in 2x2, 3x3 and 4x4 sizes." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="description" content="Twist Block: a 3D browser game with 20 levels." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>🧩</text></svg>" />
   <title>Twist Block</title>
 </head>
 <body>
-  <canvas id="game" aria-label="Twist Block play area"></canvas>
-  <div id="hud" hidden>
-    <span>Score <b id="score">0</b></span><span>Best <b id="best">0</b></span><span id="status"></span>
-    <button id="pause">Pause</button><button id="mute">Sound on</button>
-  </div>
-  <div id="pad" hidden><button data-key="KeyU" aria-label="Turn top">U</button><button data-key="KeyD" aria-label="Turn bottom">D</button><button data-key="KeyL" aria-label="Turn left">L</button><button data-key="KeyR" aria-label="Turn right">R</button><button data-key="KeyF" aria-label="Turn front">F</button><button data-key="KeyB" aria-label="Turn back">B</button><button data-key="KeyZ" aria-label="Undo">Undo</button><button data-key="Digit2" aria-label="2x2 cube">2³</button><button data-key="Digit3" aria-label="3x3 cube">3³</button><button data-key="Digit4" aria-label="4x4 cube">4³</button><button data-key="KeyS" aria-label="Solve by rewinding">Rewind</button></div>
-  <section id="menu" class="panel">
-    <h1>Twist <em>Block</em></h1>
-    <p>Turn the layers until every face is one colour. Fewer turns and less time score higher.</p>
-    <button id="play">Scramble</button>
-    <p class="small">Swipe a sticker to turn it, drag the background to look around. P pauses, M mutes.</p>
-  </section>
-  <section id="paused" class="panel" hidden><h2>Paused</h2><button id="resume">Resume</button></section>
-  <section id="over" class="panel" hidden>
-    <h2 id="over-title">Done</h2><p class="final" id="final">0</p><p id="summary"></p><button id="again">Play again</button>
-  </section>
+  <canvas id="game" aria-label="Game scene"></canvas>
+  <main id="ui"></main>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>
